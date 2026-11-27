@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VisualMellow — Demo</title>
+    <meta name="description" content="AI sound design for video: from a silent cut to a finished, editable soundtrack." />
+    <meta property="og:title" content="VisualMellow — Demo" />
+    <meta property="og:description" content="AI sound design for video: from a silent cut to a finished, editable soundtrack." />
+    <meta property="og:image" content="assets/og-image.png" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sky" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0 120 L120 96 L240 112 L380 70 L520 104 L660 82 L800 110 L960 64 L1100 100 L1240 78 L1440 108 L1440 160 L0 160 Z" />
+      </svg>
+    </div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top" aria-label="VisualMellow home">
+          <img src="assets/favicon.svg" alt="" width="26" height="26" />
+          <span>Visual<span class="grad">Mellow</span></span>
+        </a>
+        <nav class="nav" aria-label="Sections" id="nav"></nav>
+        <a class="btn btn-primary btn-sm" id="header-cta" href="#">Try it</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="app" class="container"><noscript>This demo needs JavaScript to show the videos.</noscript></div>
+    </main>
+
+    <footer class="footer"><div class="container" id="footer"></div></footer>
+
+    <script src="config.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
