@@ -98,8 +98,6 @@ img { display: block; }
 .nav a { padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }
 @media (min-width: 820px) { .nav { display: flex; } }
-#header-cta { margin-left: auto; }
-@media (min-width: 820px) { #header-cta { margin-left: 8px; } }
 
 /* ── Buttons & chips ────────────────────────────────── */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease); }
@@ -155,7 +153,7 @@ h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 .steps .t { font-weight: 600; font-size: 15px; margin-top: 2px; }
 .steps .l { color: var(--muted); font-size: 14px; margin-top: 2px; }
 
-/* ── Cards (why / tools) ────────────────────────────── */
+/* ── Cards (tools) ────────────────────────────── */
 .grid { display: grid; gap: 14px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
@@ -170,15 +168,15 @@ h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 .tool h3 { margin-top: 0; font-size: 15px; }
 
 /* ── Samples & features ─────────────────────────────── */
-.stack { display: flex; flex-direction: column; gap: 72px; }
-@media (min-width: 640px) { .stack { gap: 96px; } }
+.stack { display: flex; flex-direction: column; gap: 88px; }
+@media (min-width: 640px) { .stack { gap: 120px; } }
 .item-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 @media (min-width: 720px) { .item-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
 .kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .kicker.brand { color: var(--brand-a); }
 .item-head h3 { font-size: 26px; margin-top: 4px; }
 .item-head p { margin: 6px 0 0; color: var(--muted); max-width: 40rem; }
-.pair { display: grid; gap: 16px; }
+.pair { display: grid; gap: 32px; }
 @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
 .single { max-width: 900px; margin: 0 auto; width: 100%; }
 .feature { display: grid; gap: 28px; align-items: center; }

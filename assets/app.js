@@ -85,13 +85,12 @@
 
   // ── sections ─────────────────────────────────────────
   var html = "";
-  var appUrl = esc(C.site.appUrl);
 
   html +=
     '<section class="hero" id="top">' + head(C.hero, "h1") +
     '<div class="actions reveal" style="margin-top:28px">' +
-    '<a class="btn btn-primary" href="' + appUrl + '">' + esc(C.hero.primary) + icon("arrow") + "</a>" +
-    '<a class="btn btn-ghost" href="#workflow">' + esc(C.hero.secondary) + "</a></div>" +
+    '<a class="btn btn-primary" href="#workflow">' + esc(C.hero.primary) + icon("arrow") + "</a>" +
+    '<a class="btn btn-ghost" href="#samples">' + esc(C.hero.secondary) + "</a></div>" +
     '<ul class="chips reveal" style="margin-top:24px">' +
     C.hero.facts.map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("") +
     "</ul></section>";
@@ -105,13 +104,6 @@
       return '<li><div class="n">Step ' + (i + 1) + '</div><div class="t">' + esc(s.title) + '</div><div class="l">' + esc(s.line) + "</div></li>";
     }).join("") +
     "</ol></div></section>";
-
-  html +=
-    '<section id="why">' + head(C.why) + '<div class="grid">' +
-    C.why.items.map(function (it) {
-      return '<article class="card reveal"><span class="ic">' + icon(it.icon) + "</span><h3>" + esc(it.title) + "</h3><p>" + esc(it.line) + "</p></article>";
-    }).join("") +
-    "</div></section>";
 
   html +=
     '<section id="samples">' + head(C.samples) + '<div class="stack">' +
@@ -156,9 +148,7 @@
   html +=
     '<section><div class="cta reveal"><h2>' + esc(C.cta.lead) + ' <span class="em grad">' + esc(C.cta.em) + "</span></h2>" +
     '<p class="sub" style="margin:16px auto 0">' + esc(C.cta.sub) + "</p>" +
-    '<div class="actions"><a class="btn btn-primary" href="' + appUrl + '">' + esc(C.cta.button) + icon("arrow") + "</a>" +
-    (C.site.contactUrl ? '<a class="btn btn-ghost" href="' + esc(C.site.contactUrl) + '">' + esc(C.site.contactLabel) + "</a>" : "") +
-    "</div></div></section>";
+    '<div class="actions"><a class="btn btn-ghost" href="#top">Back to top</a></div></div></section>';
 
   app.innerHTML = html;
 
@@ -172,8 +162,6 @@
     ["#features", "Features"],
     ["#tools", "Tools"],
   ].map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
-  var hc = document.getElementById("header-cta");
-  hc.href = C.site.appUrl;
   document.getElementById("footer").textContent = C.footer || "";
 
   // ── stars ─────────────────────────────────────────────

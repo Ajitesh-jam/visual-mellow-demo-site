@@ -1,61 +1,67 @@
-# VisualMellow — demo site
+# VisualMellow — Product Demo
 
-A one-page showcase of VisualMellow: the full workflow, scored samples next to their originals, the editing features, and every timeline tool in one line. Plain HTML/CSS/JS — no build step, no dependencies. Host it on GitHub Pages (or anywhere static).
+![VisualMellow](assets/og-image.png)
+
+**AI sound design for video. Silent cut in, finished soundtrack out.**
+
+VisualMellow watches your footage, decides where every sound belongs, generates it, and mixes a mastered soundtrack. You get a multi-lane timeline where every cue can still be edited, not a flattened audio file.
+
+> **Status:** VisualMellow is in private development and is not publicly hosted yet. This repository is a showcase. Every video on the page is a screen recording of the working product.
+
+---
+
+## What the demo shows
+
+### The whole workflow, in one take
+| Step | What happens |
+| --- | --- |
+| **Upload & direct** | Drop a clip and add a one-line director's note. |
+| **It watches** | A multimodal model writes a beat sheet, mood and sound palette. All of it is editable. |
+| **It decides** | It places timed cues for SFX, ambience, music and narration. |
+| **It mixes** | It adds natural fades, ducks under dialogue and masters the result. |
+| **You finish** | You can tweak any cue, then export the mix or the MP4. |
+
+### Samples
+Real footage scored by VisualMellow, side by side with the original:
+- **Coca-Cola ad:** foley, ambience and music, from the picture alone.
+- **Mivi ad:** every product beat gets its own sound, and the score keeps pace.
+- **Impact frame:** build-up, hit and tail around a single frame.
+- **Textual story:** no video, just a story, narrated and scored.
+
+### Built for the edit
+- **Scene-aware sound design:** a GTA VI trailer cut, original vs. VisualMellow.
+- **Add more sound:** select a range and ask for more. Nothing else moves.
+- **Refine with AI:** lock the cues you like and let the AI rework the rest.
+- **Parallel drafts:** five creative directions from one upload.
+- **Claude + MCP:** Claude runs the pipeline and hands you the editable session in one link.
+
+### Timeline tools
+Move & trim · split & duplicate · pitch-preserving stretch · mute & lock · regenerate with rollback · fades & levels · dialogue-first ducking · stem separation of the original sound · live preview · AI re-sync · low / high thinking modes · export layers, full mix or MP4.
+
+---
+
+## Under the hood (product)
+
+- **Analysis:** a multimodal LLM produces a timestamped beat sheet and decides the cues, with sliding windows for long clips and a "high thinking" pass for frame-accurate foley.
+- **Generation:** specialist models for sound effects, ambience, music and narration, batched by type.
+- **Mixing:** a custom DSP mixer with gain envelopes, equal-power fades, WSOLA time-stretch and priority-based ducking under dialogue.
+- **Stems:** the original soundtrack is split into dialogue, music & FX, drums, bass and melodic.
+- **Editor:** a browser timeline with an instant in-browser preview mix, so every drag is audible before you render.
+
+## About this repository
+
+A single static page with no build step and no dependencies.
 
 ```
-index.html        page shell (header, footer, backdrop)
-config.js         ← EVERYTHING you edit: links, text, lists
+index.html        page shell
+config.js         page content (text, samples, features, video links)
 assets/app.js     renders the page from config.js
-assets/style.css  "one night on set" theme (same tokens as the app), auto light/dark
-assets/favicon.svg, assets/og-image.png
-.nojekyll         tells GitHub Pages to serve files as-is
+assets/style.css  theme, matching the product's design tokens (auto light/dark)
+assets/           favicon and social preview image
 ```
 
-## Edit content
+To view it, open `index.html` in a browser.
 
-Open **`config.js`**. Save and reload — that's it.
+---
 
-- **Videos** — every `video`, `original`, `generated` field takes:
-  - a Google Drive share link `https://drive.google.com/file/d/<ID>/view?usp=sharing` — set the file's sharing to **Anyone with the link → Viewer**, or it shows "access denied";
-  - a YouTube link (`watch?v=`, `youtu.be/`, `shorts/`, `embed/` all work);
-  - or a local file path such as `"videos/my-clip.mp4"` (put the file in a `videos/` folder here; keep it small — GitHub rejects files over 100 MB).
-- **Add a sample** — copy an object in `samples.items`:
-  ```js
-  { tag: "Commercial", title: "Nike ad", line: "One short line.",
-    generated: "https://drive.google.com/file/d/…/view?usp=sharing",
-    original:  "https://www.youtube.com/watch?v=…" },   // optional → side-by-side
-  ```
-- **Add a feature reel** — copy an object in `features.items` (`video` for one clip, or `original` + `generated` for a before/after). `whenYouThink` is the italic "When you think …" line — write it in the editor's own words.
-- **Tools / why cards** — `tools.items` and `why.items`; `icon` is one of: `layers, clock, ear, wave, wand, branch, move, scissors, lock, refresh, sliders, sparkles, target, brain, download`.
-- **Buttons** — `site.appUrl` is where "Try it" goes; set `site.contactUrl` to show a second button.
-- Headings are `lead` + `em`; the `em` half gets the gradient serif accent.
-
-## Preview locally
-
-Double-click `index.html`, or serve the folder (better for embeds):
-
-```bash
-cd visualmellow-demo-site
-python3 -m http.server 8000      # http://localhost:8000
-```
-
-## Deploy on GitHub Pages
-
-1. Create a new GitHub repository (e.g. `visualmellow-demo`) and push this folder's contents to its root:
-   ```bash
-   cd visualmellow-demo-site
-   git init && git add . && git commit -m "VisualMellow demo site"
-   git branch -M main
-   git remote add origin https://github.com/<you>/visualmellow-demo.git
-   git push -u origin main
-   ```
-2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-3. After a minute the site is live at `https://<you>.github.io/visualmellow-demo/`. Every push to `main` redeploys.
-
-Custom domain: add it under **Settings → Pages → Custom domain** (GitHub creates a `CNAME` file) and point a DNS `CNAME` record to `<you>.github.io`.
-
-## Notes
-
-- Drive and YouTube players are embedded with `loading="lazy"`, so only the videos near the screen load.
-- Respects `prefers-reduced-motion` (no reveal animation or twinkling) and `prefers-color-scheme` (light theme).
-- The in-app version of this page lives at `/demo` in the VisualMellow repo (`src/config/demo.ts`); the two configs are independent.
+© VisualMellow

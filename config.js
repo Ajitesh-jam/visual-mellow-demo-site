@@ -9,11 +9,6 @@ window.DEMO_CONFIG = {
   site: {
     title: "VisualMellow — Demo",
     description: "AI sound design for video: from a silent cut to a finished, editable soundtrack.",
-    /** Where "Try it" buttons go. */
-    appUrl: "https://visualmellow.me/editor",
-    /** Optional second button in the header/footer. Set to null to hide. */
-    contactUrl: null,
-    contactLabel: "Get in touch",
   },
 
   hero: {
@@ -22,8 +17,8 @@ window.DEMO_CONFIG = {
     em: "Finished soundtrack out.",
     sub: "VisualMellow watches your footage, places every sound, and hands you a timeline you can still edit.",
     facts: ["Timed to the picture", "Every layer editable", "Original sound → stems", "5 drafts at once"],
-    primary: "Try it on your clip",
-    secondary: "Watch the demo",
+    primary: "Watch the demo",
+    secondary: "See samples",
   },
 
   workflow: {
@@ -41,19 +36,6 @@ window.DEMO_CONFIG = {
     ],
   },
 
-  why: {
-    eyebrow: "Why editors like it",
-    lead: "Not a flat file.",
-    em: "A real session.",
-    items: [
-      { icon: "layers", title: "Layers, not a bounce", line: "Change one footstep without touching the score." },
-      { icon: "clock", title: "On the frame", line: "Hits land on the cut, not near it." },
-      { icon: "ear", title: "Instant preview", line: "Hear every drag before you render." },
-      { icon: "wave", title: "Original sound kept", line: "Split into dialogue, music & FX, drums, bass, melodic." },
-      { icon: "wand", title: "AI where you point", line: "Ask for more — or a fix — on any range." },
-      { icon: "branch", title: "Drafts in parallel", line: "Five directions, one upload." },
-    ],
-  },
 
   samples: {
     eyebrow: "Samples",
@@ -156,9 +138,8 @@ window.DEMO_CONFIG = {
   cta: {
     lead: "Your footage deserves",
     em: "its own sound.",
-    sub: "Bring a clip. Leave with a soundtrack you can still edit.",
-    button: "Open VisualMellow",
+    sub: "VisualMellow is in private development. Everything on this page is a recorded demo of the working product.",
   },
 
-  footer: "© VisualMellow",
+  footer: "© VisualMellow · Product demo — not publicly hosted yet",
 };
